@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Prime Checker</title>
+      <style>
+        body{
+          display: flex;
+           align-items: center;
+           justify-content: center;
+
+            }
+        .prime{
+           color:green;
+           font-size: 30px;
+            }
+        .not-prime{
+           color:blue;
+           font-size: 30px;
+            }
+        h2{
+           font-size: 50px;
+         
+            }
+        #num{
+           font-size:23px ;
+           margin-left:30px ;
+                
+            }
+            #per{
+              font-size:23px ;
+           margin-left:30px ;
+            }
+        button{
+           font-size: 23px;
+           background-color:green;
+           color:white;
+           border: none;   
+           cursor: pointer;  
+            }
+        #box{
+          text-align: center;
+          margin: 5px;
+           width:550px;
+           height:280px;
+           border: 2px solid;
+           border-radius: 15px;
+
+            }
+        button:hover{
+           background-color: rgb(1, 70, 1);
+
+            }
+            .container{
+              display:flex;
+              justify-content: center;
+              align-items: flex-start;
+              gap:40px;
+
+            }      
+            .hii{
+              font-size: 25px;
+              color:red;
+            }   
+        </style>
+    </head>
+    <body> 
+      <div class="container">
+      <div id="box">
+      <h2> Prime Number Checker </h2>
+      <input type="number" id="num" placeholder="Enter Number To Check">
+      <button onclick="checkprime()">Check</button>
+      <p id="result"></p>
+      </div>
+      <div id="box">
+      <h2>Perfect Number Checker</h2>
+      <input type="number" id="per" placeholder="Enter Number To Check">
+      <button onclick="checkperfect()">Check</button>
+      <p id="res"></p>
+      </div>
+      </div>
+    <script>
+      function checkprime(){
+      const store=parseInt(document.getElementById("num").value);
+      const result = document.getElementById("result");
+      if(isNaN(store) || store < 2){
+        result.textContent = "Please Enter An Integer Greater Than 1!";
+        result.classList.add("hii");
+        return;}
+        let isprime=0;            
+        for( i =2;i<=store/2;i++){
+           if(store%i==0){
+             isprime=1;
+             break;
+             }}
+          if(isprime==0){
+             result.textContent=store+ " Is a Prime Number ";
+             result.classList.remove("not-prime");
+             result.classList.add("prime");}
+          else{
+             result.textContent=store+ " Is Not a Prime Number";
+             result.classList.remove("prime");
+             result.classList.add("not-prime");
+             }}
+        document.getElementById("num").addEventListener("keyup", function (event) {
+         if (event.key === "Enter") {
+            checkprime();}
+            });
+        function checkperfect(){
+          const perfect=parseInt( document.getElementById("per").value);
+          const res = document.getElementById("res");
+          if(isNaN(perfect) || perfect < 2){
+              res.textContent = "Please Enter An Integer Greater Than 1!";
+                result.classList.add("hii");
+              return;}
+              let sum=1;
+          for(let i=2;i<=perfect/2;i++){
+            if(perfect%i==0){
+                sum=sum+i;
+            }}
+            if(perfect==sum){
+                res.textContent=perfect+" Is a Perfect Number" ;
+                res.classList.remove("not-prime");
+                res.classList.add("prime");}
+            else{
+                 res.textContent=perfect+" Is Not a Perfect Number";
+                 res.classList.remove("prime");
+                 res.classList.add("not-prime");
+             }
+         }
+
+        document.getElementById("per").addEventListener("keyup", function (event) {
+        if (event.key === "Enter") {
+        checkperfect();}
+        });
+    </script>
+    </body>
+ </html> 
+
+                    
+               
+               
+               
+               
